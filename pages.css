@@ -1,0 +1,1117 @@
+/* 소개 홈. 왼쪽의 단계와 휴대폰 안의 실제 캡처가 함께 바뀐다. */
+.hb-tour {
+  background: #fffbef;
+  border-block: 1px solid #f5e8c7;
+}
+.hb-tour .hb-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  max-width: 1100px;
+  gap: clamp(15px, 5cqw, 72px);
+  padding: 56px 0;
+}
+.hb-tour h2,
+.download h2 {
+  font-size: clamp(27px, 2.95cqw, 38px);
+  line-height: 1.3;
+  font-weight: 790;
+  letter-spacing: -0.035em;
+}
+.hb-tour-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+.hb-tour-steps {
+  margin: 26px 0 15px;
+  display: grid;
+}
+.hb-tour-steps button {
+  border-bottom: 1px solid #e9dec8;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  font-size: clamp(16px, 1.63cqw, 20px);
+  text-align: left;
+  font-weight: 660;
+  color: var(--warm);
+}
+.hb-tour-steps button > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 690;
+  flex-shrink: 0;
+  background: #FCEFD2;
+  color: #75551f;
+  font-variant-numeric: tabular-nums;
+}
+.hb-tour-steps button svg {
+  margin-left: auto;
+}
+.hb-tour-steps button[aria-pressed="true"],
+.hb-tour-steps button:hover {
+  color: var(--brown);
+}
+.hb-tour-steps button[aria-pressed="true"] {
+  font-weight: 760;
+}
+.hb-tour-steps button[aria-pressed="true"] span {
+  background: var(--hb-gold);
+  color: #40280b;
+}
+.hb-step-info p {
+  color: #655639;
+  font-size: clamp(15px, 1.3cqw, 17px);
+  line-height: 1.72;
+  min-height: 5.16em;
+  margin-bottom: 14px;
+}
+#app-preview {
+  grid-row: 1;
+  grid-column: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+#app-preview::before,
+#app-preview::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 7% 0 auto auto;
+  width: 54%;
+  aspect-ratio: 1.4;
+  background: url(/honeycomb.svg) right top / contain no-repeat;
+}
+#app-preview::before {
+  inset: auto auto 6% 0;
+  transform: rotate(180deg);
+}
+.hb-phone {
+  background: #243346;
+  width: clamp(242px, 21cqw, 290px);
+  padding: 7px;
+  border-radius: 30px;
+  box-shadow: 0 16px 38px -11px #60380545;
+}
+.hb-phone img {
+  border-radius: 23px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 39/80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hb-phone img:not([hidden]) {
+    animation: phone-in 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes phone-in {
+    from {
+      opacity: 0.72;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.hb-connect {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 6cqw, 84px);
+  margin-block: clamp(40px, 5cqw, 68px);
+  max-width: 1180px;
+}
+.hb-connect section {
+  min-width: 0;
+}
+.hb-connect h2 {
+  font-size: clamp(21px, 2.05cqw, 26px);
+  font-weight: 760;
+}
+.hb-connect h2 a,
+.hb-headlines a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.hb-connect h2 a {
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+.hb-headlines a,
+.hb-faq-teaser .faq-item {
+  border-bottom: 1px solid var(--line);
+}
+.hb-headlines a,
+.hb-connect details summary {
+  min-height: 62px;
+  font-size: 16px;
+  font-weight: 580;
+  line-height: 1.5;
+  padding-block: 9px;
+}
+.hb-headlines a:hover {
+  color: var(--brown);
+}
+.hb-headlines time,
+.date {
+  color: var(--subtle);
+  font-weight: 460;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.hb-faq-teaser .faq-a {
+  padding: 4px 12px 18px 31px;
+  font-size: 15px;
+  background: white;
+}
+.download {
+  background: linear-gradient(113deg, #fff9ea, #fff0c9);
+  border-block: 1px solid var(--edge);
+}
+.download .hb-wrap {
+  position: relative;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(34px, 4cqw, 54px) 6%;
+  max-width: 1180px;
+  background: url(/honeycomb.svg) top right / 29% auto no-repeat;
+}
+.download .hb-wrap > div {
+  position: relative;
+  z-index: 1;
+}
+.download img {
+  width: clamp(160px, 21cqw, 274px);
+  height: auto;
+  mix-blend-mode: multiply;
+  margin-right: 2%;
+}
+.hb-download-buttons {
+  margin: 22px 0 14px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.download p {
+  color: var(--warm);
+  font-size: 14px;
+}
+.hb-footer .hb-wrap {
+  padding: 38px 0 34px;
+  max-width: 1180px;
+}
+.hb-footer-top,
+.hb-footer nav,
+.hb-footer-info,
+.hb-helpline a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.hb-footer-top {
+  justify-content: space-between;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.hb-footer .hb-brand {
+  margin-right: auto;
+  font-size: 22px;
+}
+.hb-footer nav {
+  gap: 8px clamp(13px, 2cqw, 26px);
+}
+.hb-footer nav a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 560;
+}
+.hb-up {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.hb-up:hover {
+  background: var(--paper);
+}
+.hb-footer-info {
+  align-items: start;
+  justify-content: space-between;
+  margin: 25px 0 14px;
+}
+.hb-footer-info p {
+  color: var(--subtle);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.hb-footer-info p span {
+  display: inline-block;
+  margin-right: 14px;
+}
+.hb-helpline a {
+  gap: 8px;
+  font-size: 22px;
+  color: var(--ink);
+  font-weight: 740;
+}
+.hb-helpline a svg {
+  color: var(--brown);
+}
+.hb-footer small {
+  font-size: 13px;
+  color: var(--subtle);
+}
+/* 공지·도움말·문의·약관의 공통 제목 및 본문 */
+.hb-inner {
+  max-width: 960px;
+  padding-block: 36px clamp(45px, 6cqw, 78px);
+}
+.hb-page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--edge);
+  padding: 12px 5%;
+  margin-bottom: clamp(26px, 3cqw, 42px);
+  background:
+    url(/honeycomb.svg) top right / 26% auto no-repeat,
+    linear-gradient(100deg, #fffcf4, #fff1c9);
+  border-radius: 16px;
+}
+.hb-page-head h1 {
+  font-size: clamp(27px, 3cqw, 38px);
+  letter-spacing: -0.035em;
+  line-height: 1.32;
+  font-weight: 800;
+}
+.hb-page-head p {
+  margin-top: 9px;
+  font-size: clamp(15px, 1.4cqw, 17px);
+  color: var(--warm);
+  line-height: 1.63;
+}
+.hb-page-head img {
+  mix-blend-mode: multiply;
+  flex-shrink: 0;
+  width: clamp(105px, 14cqw, 146px);
+  height: auto;
+}
+.hb-more-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #fff8e8;
+  margin-top: 33px;
+  border-radius: 14px;
+  padding: 18px 26px;
+}
+.hb-more-help > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 630;
+}
+.hb-more-help svg {
+  color: var(--brown);
+}
+.hb-inner details {
+  border-bottom: 1px solid var(--line);
+}
+.hb-inner details:first-child {
+  border-top: 2px solid var(--ink);
+}
+.hb-surface summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 650;
+  font-size: 18px;
+  line-height: 1.5;
+  padding: 21px 6px;
+}
+.hb-surface summary::after {
+  display: block;
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  margin-left: auto;
+  margin-right: 7px;
+  transform: translateY(-3px) rotate(45deg);
+}
+.hb-surface details[open] summary::after {
+  transform: translateY(3px) rotate(-135deg);
+}
+.hb-surface details[open] summary,
+.hb-surface summary:hover {
+  color: var(--brown);
+}
+.hb-surface .notice-acc summary .ttl {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.notice-acc .date {
+  min-width: 100px;
+}
+.notice-acc .tag {
+  flex-shrink: 0;
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 3px 9px;
+  color: #814704;
+  background: #fff1c8;
+}
+.notice-acc .body,
+.faq-a {
+  line-height: 1.9;
+  font-size: 16px;
+  color: #344154;
+  padding: 24px clamp(16px, 4.3cqw, 60px) 29px;
+  background: #fffcf5;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.notice-acc .body p + p {
+  margin-top: 1.4em;
+}
+.hb-faq-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.hb-faq-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 260px;
+  padding: 0 14px;
+  border: 1px solid #bdc7d2;
+  border-radius: 10px;
+  color: var(--subtle);
+}
+.hb-faq-search input {
+  height: 46px;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  color: var(--ink);
+}
+.hb-faq-search:focus-within {
+  outline: 2px solid #185593;
+}
+.hb-faq-search input:focus-visible {
+  outline: none;
+}
+.hb-faq-filter {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.hb-faq-filter button {
+  font-size: 15px;
+  padding: 8px 14px;
+  min-height: 42px;
+  font-weight: 600;
+  border-radius: 10px;
+  background: #f4f6f8;
+  color: #425165;
+}
+.hb-faq-filter button:hover {
+  color: var(--brown);
+}
+.hb-faq-filter button[aria-pressed="true"] {
+  background: var(--hb-gold-light);
+  color: #723e02;
+}
+.hb-q {
+  font-size: 1.08em;
+  color: var(--brown);
+  font-weight: 750;
+}
+.hb-no-matches {
+  text-align: center;
+  line-height: 1.8;
+  padding: 32px;
+  color: var(--subtle);
+}
+.faq-a .hb-inline {
+  margin-top: 9px;
+}
+.hb-faq-teaser summary {
+  padding-inline: 0;
+  gap: 12px;
+}
+.hb-faq-teaser details summary {
+  font-size: 16px;
+  font-weight: 570;
+  padding-block: 14px;
+}
+/* 고객센터 */
+.hb-support {
+  max-width: 1060px;
+}
+.hb-support-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(35px, 6cqw, 86px);
+}
+.hb-support h2 {
+  font-size: clamp(20px, 2.2cqw, 25px);
+  font-weight: 760;
+}
+.hb-support .desc {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  margin: 8px 0 19px;
+  color: var(--subtle);
+}
+.hb-contacts .hb-contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 4px;
+  color: var(--subtle);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.hb-contact strong {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 680;
+}
+.hb-contact svg:first-child {
+  color: var(--brown);
+}
+.hb-contact svg:last-child {
+  margin-left: auto;
+}
+.hb-contact:hover strong {
+  color: var(--brown);
+  text-decoration: underline;
+}
+.hb-contacts .hb-inline {
+  margin-top: 16px;
+}
+.inquiry .field {
+  margin-top: 18px;
+}
+.inquiry .row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 16px;
+}
+.inquiry .row > div {
+  min-width: 0;
+}
+.inquiry .field label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+}
+.inquiry .req {
+  color: #a44900;
+}
+.hb-surface .inquiry :is(.field input, .field select, .field textarea) {
+  color: var(--ink);
+  border: 1px solid #c1c9d1;
+  border-radius: 10px;
+  min-height: 47px;
+  width: 100%;
+  padding: 11px 13px;
+  line-height: 1.55;
+  font-size: 16px;
+  background: white;
+}
+.inquiry textarea {
+  display: block;
+  resize: vertical;
+}
+.inquiry .agree {
+  display: flex;
+  gap: 11px;
+  align-items: start;
+  margin: 15px 0 21px;
+  font-size: 14px;
+  color: var(--subtle);
+  line-height: 1.7;
+}
+.inquiry .agree input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 3px 0 0;
+}
+.inquiry .agree a {
+  color: var(--brown);
+  text-decoration: underline;
+}
+.inquiry .hb-action {
+  width: 100%;
+}
+.sent-banner {
+  margin-bottom: 24px;
+  padding: 20px;
+  border-radius: 12px;
+  color: #744600;
+  background: #fff3d0;
+  font-weight: 650;
+}
+/* 약관 원문과 조항별 목차 */
+.hb-policy {
+  max-width: 1110px;
+}
+.hb-policy .hb-page-head {
+  padding: 30px 4%;
+  background-size:
+    20% auto,
+    cover;
+}
+.hb-policy .hb-page-head h1 {
+  font-size: clamp(23px, 2.5cqw, 31px);
+}
+.hb-policy .meta {
+  max-width: 86%;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.hb-policy-layout {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+  gap: 6%;
+  align-items: start;
+}
+.hb-inner .hb-index:first-child {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+.hb-index[open] {
+  padding-bottom: 14px;
+}
+.hb-policy .hb-index summary {
+  font-size: 18px;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.hb-index nav {
+  display: grid;
+  gap: 2px;
+  padding-top: 12px;
+}
+.hb-index nav a {
+  padding: 7px 6px;
+  font-size: 14px;
+  font-weight: 530;
+  color: #45536a;
+  line-height: 1.5;
+}
+.hb-index nav a:hover,
+.hb-index nav a:focus-visible {
+  color: var(--brown);
+  text-decoration: underline;
+}
+.hb-policy article {
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #354257;
+  max-width: 74ch;
+}
+.hb-policy h2 {
+  font-size: 22px;
+  font-weight: 760;
+  margin: 34px 0 10px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.hb-policy h2:first-child {
+  margin-top: 0;
+}
+.hb-policy h2:target {
+  color: var(--brown);
+  text-decoration: underline;
+  text-decoration-color: var(--hb-gold);
+  text-underline-offset: 6px;
+}
+.hb-policy h3 {
+  font-size: 17px;
+  font-weight: 680;
+  margin: 18px 0 5px;
+  color: var(--ink);
+}
+.hb-policy article p,
+.hb-policy article :is(ul, ol) {
+  margin-bottom: 12px;
+}
+.hb-policy article :is(ul, ol) {
+  padding-left: 22px;
+}
+.hb-policy article li {
+  margin-bottom: 6px;
+}
+.hb-policy article li::marker {
+  color: #a04c08;
+}
+.hb-policy .box {
+  background: var(--paper);
+  padding: 20px;
+  border-radius: 12px;
+  margin-block: 16px;
+}
+.hb-policy .footer {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin: 30px 0 12px;
+  font-size: 14px;
+  color: var(--subtle);
+}
+.hb-policy article a {
+  text-decoration: underline;
+}
+@container portal (max-width:58.75rem) {
+  .hb-footer nav {
+    order: 3;
+    width: 100%;
+  }
+  .download .hb-wrap {
+    padding-inline: 2%;
+  }
+  .hb-tour .hb-wrap {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 20px;
+  }
+  .hb-tour-copy {
+    padding-right: 8px;
+  }
+  .hb-tour-steps {
+    margin-block: 16px;
+  }
+  .hb-tour-steps button {
+    padding: 13px 0;
+  }
+  .hb-step-info p {
+    min-height: 6.88em;
+  }
+  .hb-connect {
+    gap: 28px;
+  }
+  .hb-surface .hb-faq-teaser summary,
+  .hb-headlines a {
+    font-size: 15px;
+  }
+  .hb-support-body {
+    gap: 24px;
+  }
+  .hb-support .desc {
+    font-size: 14px;
+  }
+}
+@container portal (max-width:52.5rem) {
+  .hb-inner {
+    padding-top: 21px;
+  }
+  .hb-policy-layout {
+    display: block;
+  }
+  .hb-policy .meta {
+    max-width: 100%;
+  }
+  .hb-inner .hb-index:first-child {
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hb-index:not([open]) summary {
+    border: 0;
+  }
+  .hb-index nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+  }
+  .hb-policy article {
+    max-width: none;
+  }
+  .hb-support-body {
+    display: block;
+  }
+  .hb-contacts {
+    padding-bottom: 20px;
+  }
+  .hb-contacts .hb-contact {
+    padding-block: 14px;
+  }
+  .hb-contacts .hb-contact span {
+    display: flex;
+    gap: 10px 20px;
+    align-items: center;
+  }
+  .hb-contacts .hb-contact strong {
+    font-size: 17px;
+  }
+  .inquiry {
+    border-top: 1px solid var(--line);
+    padding-top: 23px;
+  }
+  .hb-faq-tools {
+    margin-bottom: 16px;
+  }
+  .hb-faq-filter {
+    width: 100%;
+    gap: 7px;
+  }
+  .hb-faq-filter button {
+    font-size: 14px;
+  }
+  .hb-inner summary {
+    font-size: 16px;
+  }
+  .hb-connect {
+    display: block;
+    max-width: 670px;
+  }
+  .hb-connect section + section {
+    margin-top: 35px;
+  }
+  .download img {
+    margin-right: 0;
+    width: 145px;
+  }
+  .hb-footer-top {
+    gap: 15px;
+  }
+}
+@container portal (max-width:41.875rem) {
+  .hb-tour .hb-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px 0 16px;
+    gap: 7px;
+  }
+  .hb-tour h2,
+  .download h2 {
+    font-size: clamp(22px, 5.6cqw, 28px);
+  }
+  .hb-tour-copy {
+    padding-right: 0;
+  }
+  .hb-tour-steps {
+    display: flex;
+    gap: 6px;
+    margin: 14px 0 12px;
+  }
+  .hb-tour-steps button {
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: start;
+    color: #665438;
+    text-align: center;
+    padding: 10px 5px;
+    font-size: clamp(13px, 3.5cqw, 15px);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .hb-tour-steps button svg {
+    display: none;
+  }
+  .hb-tour-steps button[aria-pressed="true"] {
+    border-bottom: 2px solid #be6307;
+  }
+  .hb-tour-steps button span {
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+  .hb-step-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hb-step-info p {
+    min-height: 5.16em;
+    font-size: 15px;
+    margin-bottom: 8px;
+    width: 100%;
+  }
+  .hb-step-info .hb-action {
+    min-height: 43px;
+    font-size: 15px;
+  }
+  #app-preview {
+    padding: 14px 0 15px;
+  }
+  #app-preview::before,
+  #app-preview::after {
+    width: 48%;
+  }
+  .hb-phone {
+    width: min(78%, 255px);
+    border-radius: 24px;
+    padding: 6px;
+  }
+  .hb-phone img {
+    border-radius: 18px;
+  }
+  .hb-connect {
+    margin-block: 32px;
+  }
+  .hb-connect h2 a {
+    padding-bottom: 12px;
+  }
+  .hb-headlines a,
+  .hb-connect details summary {
+    font-size: 15px;
+    min-height: 55px;
+    gap: 8px;
+  }
+  .hb-headlines time {
+    font-size: 12.5px;
+  }
+  .hb-connect .faq-a {
+    padding-left: 23px;
+    font-size: 14px;
+  }
+  .download .hb-wrap {
+    padding: 29px 0;
+    background-size: 48% auto;
+  }
+  .download img {
+    position: absolute;
+    top: 15px;
+    right: -3px;
+    width: clamp(80px, 21cqw, 116px);
+  }
+  .download h2 {
+    padding-right: 21cqw;
+    line-height: 1.4;
+  }
+  .download p {
+    font-size: 13px;
+  }
+  .hb-download-buttons {
+    gap: 9px;
+    margin: 20px 0 13px;
+  }
+  .hb-download-buttons .hb-action {
+    min-height: 46px;
+    font-size: 14px;
+    flex: 1 1 auto;
+    padding: 11px;
+    gap: 6px;
+  }
+  .hb-footer .hb-wrap {
+    padding: 26px 0;
+  }
+  .hb-footer nav {
+    gap: 0 16px;
+  }
+  .hb-footer-top {
+    padding-bottom: 13px;
+  }
+  .hb-footer-info {
+    margin-top: 17px;
+  }
+  .hb-footer-info p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .hb-footer small {
+    font-size: 12px;
+  }
+  .hb-footer-info p span {
+    margin-right: 8px;
+  }
+  .hb-page-head {
+    padding: 21px 5%;
+    margin-bottom: 23px;
+    background-size:
+      43% auto,
+      cover;
+    gap: 6px;
+  }
+  .hb-page-head h1 {
+    font-size: 24px;
+  }
+  .hb-page-head p {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .hb-page-head img {
+    width: clamp(73px, 22cqw, 100px);
+  }
+  .hb-policy .hb-page-head {
+    padding: 19px 5%;
+    background-size:
+      32% auto,
+      cover;
+  }
+  .hb-policy article {
+    font-size: 15px;
+  }
+  .hb-policy h2 {
+    font-size: 19px;
+  }
+  .hb-policy .meta {
+    font-size: 13px;
+  }
+  .hb-index nav {
+    grid-template-columns: 1fr;
+  }
+  .hb-surface summary {
+    gap: 10px;
+  }
+  .hb-inner summary {
+    padding: 16px 1px;
+  }
+  .hb-surface summary::after {
+    width: 8px;
+    height: 8px;
+  }
+  .notice-acc summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18px;
+    gap: 5px 8px;
+  }
+  .notice-acc summary::after {
+    grid-row: 1/3;
+    grid-column: 2;
+  }
+  .notice-acc summary .date {
+    font-size: 13px;
+    line-height: 1.6;
+    padding-left: 2px;
+  }
+  .hb-surface .notice-acc summary .ttl {
+    gap: 8px;
+  }
+  .notice-acc .body,
+  .faq-a {
+    padding: 16px;
+    margin-bottom: 13px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .notice-acc .tag {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .hb-more-help {
+    padding: 16px 19px;
+    gap: 6px;
+  }
+  .hb-more-help > div {
+    font-size: 15px;
+  }
+  .hb-faq-filter button {
+    font-size: 13px;
+    min-height: 39px;
+    padding: 8px 10px;
+  }
+  .hb-contacts .hb-contact span {
+    display: block;
+  }
+  .hb-contact {
+    gap: 10px;
+  }
+  .inquiry .row {
+    grid-template-columns: 1fr;
+  }
+  .inquiry .field {
+    margin-top: 16px;
+  }
+}
+@container portal (max-width:26.25rem) {
+  .hb-download-buttons {
+    display: grid;
+  }
+  .hb-faq-filter {
+    gap: 5px;
+  }
+  .hb-faq-filter button {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  .hb-footer-info p span {
+    display: block;
+  }
+}
+@container portal (max-width:21.25rem) {
+  .hb-page-head img,
+  .download img {
+    display: none;
+  }
+  .hb-tour-steps button {
+    padding-inline: 2px;
+  }
+  .download h2 {
+    padding-right: 0;
+  }
+  .hb-faq-filter button {
+    font-size: 12px;
+  }
+  .hb-contacts .hb-contact {
+    gap: 10px;
+  }
+  .hb-contact strong {
+    font-size: 15px;
+  }
+  .hb-headlines a {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .hb-step-info p {
+    min-height: 0;
+  }
+}
+@media print {
+  .hb-header,
+  .hb-footer,
+  .download,
+  .hb-index,
+  .hb-skip {
+    display: none;
+  }
+  .hb-policy-layout {
+    display: block;
+  }
+  .hb-inner {
+    width: 100%;
+  }
+  .hb-policy h2 {
+    break-after: avoid;
+  }
+}
