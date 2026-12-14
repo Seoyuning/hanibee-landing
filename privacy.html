@@ -1,157 +1,440 @@
 <!doctype html>
 <html lang="ko">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>하니비 개인정보 처리방침</title>
-<style>
-  body { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; color: #1a1d1b; line-height: 1.7; font-size: 15px; }
-  h1 { font-size: 24px; margin-bottom: 4px; }
-  h2 { font-size: 17px; margin-top: 32px; margin-bottom: 8px; border-left: 3px solid #2E6B52; padding-left: 10px; }
-  h3 { font-size: 14px; margin-top: 16px; margin-bottom: 4px; }
-  .meta { color: #6b6b6b; font-size: 13px; }
-  ul { padding-left: 20px; }
-  li { margin-bottom: 4px; color: #333; }
-  .box { border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px; font-size: 13px; color: #444; }
-  .box div { margin-bottom: 10px; }
-  .footer { text-align: center; color: #888; font-size: 12px; margin-top: 40px; padding-top: 16px; border-top: 1px solid #eee; }
-  strong { color: #1a1d1b; }
-</style>
-</head>
-<body>
-  <h1>하니비 개인정보 처리방침</h1>
-  <p class="meta">시행일: 2026년 10월 7일 (제정: 2026년 4월 23일) · 버전 1.4<br/>
-  개정 이력: 2026.10.07: 한의사 회원 본인인증 도입(실명·생년월일·휴대폰 번호 수집, 본인확인기관 KG이니시스·포트원 위탁 추가), 개인정보처리시스템 접속기록 보관 기간(2년) 명시<br/>
-  개정 이력: 2026.08.06 — 이동 중 위치 표시 서비스 종료 반영(위치정보 항목 정비), 네이버 로그인 추가, 가입 시 동의 절차(필수 4종·선택 1종) 도입 반영<br/>
-  2026.07.17 — 로그인 수단 현행화(전화번호 인증 폐지 → 카카오·Google·Apple·이메일), 처리 위탁 업체 갱신, 국외 이전 항목 구체화<br/>
-  2026.07.10 — 국외 이전 항목 정정(국내 저장 명확화) · 기기 저장 정보(이메일 기억하기 등) 안내 추가</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>하니비 개인정보 처리방침 — 하니비</title>
+    <meta
+      name="description"
+      content="하니비 개인정보 처리방침의 시행일과 조항별 내용을 확인하세요."
+    />
+    <link rel="canonical" href="https://hanibee.co.kr/privacy.html" />
+    <meta property="og:url" content="https://hanibee.co.kr/privacy.html" />
+    <meta property="og:title" content="하니비 개인정보 처리방침 — 하니비" />
+    <meta
+      property="og:description"
+      content="하니비 개인정보 처리방침의 시행일과 조항별 내용을 확인하세요."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://hanibee.co.kr/images/bee-care.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/regional.css" />
+    <link rel="stylesheet" href="/pages.css" />
+    <script src="/a11y.js"></script>
+  </head>
+  <body id="top">
+    <div class="hb-surface">
+      <!-- shared-header -->
+      <a class="hb-skip" href="#content">본문 바로가기</a>
+      <header class="hb-header">
+        <div class="hb-wrap hb-mainbar">
+          <a class="hb-brand" href="/"
+            ><img width="36" height="36" alt="" src="/images/mark.svg" /><span
+              >하니비<small>우리 동네 의료·돌봄 플랫폼</small></span
+            ></a
+          >
+          <div id="site-tools" class="hb-utility">
+            <nav aria-label="소개 사이트">
+              <a href="/#find">서비스 소개</a>
+              <a href="/notice.html">공지사항</a>
+              <a href="/support.html">고객센터</a>
+              <a href="/faq.html">자주 묻는 질문</a>
+            </nav>
+            <div class="hb-mobile-links">
+              <a href="https://hanibee.vercel.app/home" class="hb-open-app"
+                >하니비 서비스 열기<svg class="hb-ic" width="15" height="15" aria-hidden="true">
+                  <use href="/images/icons.svg#out" /></svg
+              ></a>
+              <a
+                class="kakao-fab"
+                href="https://pf.kakao.com/_xkxikXX"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="카카오톡 채널 바로가기"
+                ><svg class="hb-ic" width="16" height="16" aria-hidden="true">
+                  <use href="/images/icons.svg#kakao" /></svg
+                >카카오톡 상담</a
+              >
+            </div>
+          </div>
+          <div class="hb-helpers">
+            <a class="hb-partner-apply" href="https://hanibee.vercel.app/partners">
+              <svg class="hb-ic" width="17" height="17" aria-hidden="true">
+                <use href="/images/icons.svg#building" />
+              </svg>
+              기관 관리자 가입 신청
+            </a>
+          </div>
+          <a href="https://hanibee.vercel.app/auth?from=landing" class="hb-login">로그인</a>
+          <button
+            id="toggle-menu"
+            type="button"
+            aria-label="소개 메뉴 열기"
+            aria-controls="site-tools"
+            aria-expanded="false"
+            hidden
+          >
+            <svg class="hb-ic" width="21" height="21" aria-hidden="true">
+              <use href="/images/icons.svg#menu" /></svg
+            ><svg class="hb-ic" width="21" height="21" aria-hidden="true">
+              <use href="/images/icons.svg#close" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <!-- /shared-header -->
+      <main id="content" class="hb-page-privacy">
+        <div class="hb-wrap hb-inner hb-policy">
+          <div class="hb-page-head">
+            <div>
+              <h1>하니비 개인정보 처리방침</h1>
+              <p class="meta">
+                시행일: 2026년 10월 7일 (제정: 2026년 4월 23일) · 버전 1.4<br />
+                개정 이력: 2026.10.07: 한의사 회원 본인인증 도입(실명·생년월일·휴대폰 번호 수집,
+                본인확인기관 KG이니시스·포트원 위탁 추가), 개인정보처리시스템 접속기록 보관
+                기간(2년) 명시<br />
+                개정 이력: 2026.08.06 — 이동 중 위치 표시 서비스 종료 반영(위치정보 항목 정비),
+                네이버 로그인 추가, 가입 시 동의 절차(필수 4종·선택 1종) 도입 반영<br />
+                2026.07.17 — 로그인 수단 현행화(전화번호 인증 폐지 → 카카오·Google·Apple·이메일),
+                처리 위탁 업체 갱신, 국외 이전 항목 구체화<br />
+                2026.07.10 — 국외 이전 항목 정정(국내 저장 명확화) · 기기 저장 정보(이메일 기억하기
+                등) 안내 추가
+              </p>
+            </div>
+          </div>
+          <div class="hb-policy-layout">
+            <details class="hb-index">
+              <summary>목차</summary>
+              <nav aria-label="조항별 바로가기">
+                <a href="#article-1">1. 개인정보의 처리 목적</a
+                ><a href="#article-2">2. 수집하는 개인정보 항목</a
+                ><a href="#article-3">3. 개인정보의 보유 및 이용 기간</a
+                ><a href="#article-4">4. 개인정보의 제3자 제공</a
+                ><a href="#article-5">5. 개인정보 처리 위탁</a
+                ><a href="#article-6">6. 개인정보의 국외 이전</a
+                ><a href="#article-7">7. 이용자의 권리와 행사 방법</a
+                ><a href="#article-8">8. 개인정보 파기 절차 및 방법</a
+                ><a href="#article-9">9. 개인정보 보호를 위한 안전성 확보 조치</a
+                ><a href="#article-10">10. 만 14세 미만 아동의 개인정보</a
+                ><a href="#article-11">11. 개인정보 보호책임자</a
+                ><a href="#article-12">12. 처리방침 변경</a>
+              </nav>
+            </details>
+            <article>
+              <p>
+                <strong>하니비</strong>(이하 "회사")는 「개인정보 보호법」 등 관련 법령을 준수하며,
+                이용자의 개인정보를 안전하게 보호하기 위해 본 개인정보 처리방침을 수립·공개합니다.
+              </p>
 
-  <p><strong>하니비</strong>(이하 "회사")는 「개인정보 보호법」 등 관련 법령을 준수하며, 이용자의 개인정보를 안전하게 보호하기 위해 본 개인정보 처리방침을 수립·공개합니다.</p>
+              <h2 id="article-1">1. 개인정보의 처리 목적</h2>
+              <p>회사는 다음의 목적을 위해 개인정보를 처리합니다.</p>
+              <ul>
+                <li>
+                  회원 가입 및 이용자 식별 (카카오·네이버·Google·Apple 계정 또는 이메일 로그인)
+                </li>
+                <li>한의사-환자 간 비대면/방문 진료 예약의 중개</li>
+                <li>진료 대상자 및 가족 구성원 관리</li>
+                <li>한의사의 본인 확인(본인인증) 및 면허 자격 검증</li>
+                <li>채팅 상담 서비스 제공</li>
+                <li>예약·방문 이력 및 진료 지원 정보(증상·문진 등) 관리</li>
+                <li>고객 지원 및 분쟁 처리</li>
+                <li>서비스 개선 및 통계 분석(비식별)</li>
+              </ul>
 
-  <h2>1. 개인정보의 처리 목적</h2>
-  <p>회사는 다음의 목적을 위해 개인정보를 처리합니다.</p>
-  <ul>
-    <li>회원 가입 및 이용자 식별 (카카오·네이버·Google·Apple 계정 또는 이메일 로그인)</li>
-    <li>한의사-환자 간 비대면/방문 진료 예약의 중개</li>
-    <li>진료 대상자 및 가족 구성원 관리</li>
-    <li>한의사의 본인 확인(본인인증) 및 면허 자격 검증</li>
-    <li>채팅 상담 서비스 제공</li>
-    <li>예약·방문 이력 및 진료 지원 정보(증상·문진 등) 관리</li>
-    <li>고객 지원 및 분쟁 처리</li>
-    <li>서비스 개선 및 통계 분석(비식별)</li>
-  </ul>
+              <h2 id="article-2">2. 수집하는 개인정보 항목</h2>
+              <h3>가. 필수 항목</h3>
+              <ul>
+                <li>
+                  회원가입 시: 이름, 로그인 계정 정보 — 카카오·네이버·Google·Apple 로그인 시 해당
+                  서비스로부터 제공받는 계정 이메일·이름, 이메일 가입 시 이메일 주소·비밀번호
+                </li>
+                <li>
+                  한의사 회원: 위 항목 + 한의사 면허증 이미지, 한의원 정보(병원명, 주소, 전문분야)
+                </li>
+                <li>
+                  한의사 회원 본인인증 시: 실명, 생년월일, 휴대폰 번호 (본인확인기관이 확인한 결과를
+                  전달받습니다)
+                </li>
+                <li>예약 시: 방문 주소, 증상 정보, 진료 대상자 정보</li>
+                <li>
+                  자동 수집: 서비스 이용 기록(접속 일시·이용 시간·화면 이동·버튼 이용 기록 —
+                  입력·선택한 내용은 수집하지 않습니다), 접속 로그, 기기 정보(OS·브라우저), IP 주소
+                </li>
+                <li>
+                  위치정보(동의 시): 주변 한의사 검색·길찾기 시 이용자 단말의 현재 위치(저장하지
+                  않고 즉시 이용), 방문 도착 증빙 사진 촬영 시점의 촬영 지점 좌표(방문 사실 확인
+                  목적 기록) — 위치를 제3자에게 제공하지 않으며, 자세한 내용은 위치기반서비스
+                  이용약관을 따릅니다
+                </li>
+              </ul>
 
-  <h2>2. 수집하는 개인정보 항목</h2>
-  <h3>가. 필수 항목</h3>
-  <ul>
-    <li>회원가입 시: 이름, 로그인 계정 정보 — 카카오·네이버·Google·Apple 로그인 시 해당 서비스로부터 제공받는 계정 이메일·이름, 이메일 가입 시 이메일 주소·비밀번호</li>
-    <li>한의사 회원: 위 항목 + 한의사 면허증 이미지, 한의원 정보(병원명, 주소, 전문분야)</li>
-    <li>한의사 회원 본인인증 시: 실명, 생년월일, 휴대폰 번호 (본인확인기관이 확인한 결과를 전달받습니다)</li>
-    <li>예약 시: 방문 주소, 증상 정보, 진료 대상자 정보</li>
-    <li>자동 수집: 서비스 이용 기록(접속 일시·이용 시간·화면 이동·버튼 이용 기록 — 입력·선택한 내용은 수집하지 않습니다), 접속 로그, 기기 정보(OS·브라우저), IP 주소</li>
-    <li>위치정보(동의 시): 주변 한의사 검색·길찾기 시 이용자 단말의 현재 위치(저장하지 않고 즉시 이용), 방문 도착 증빙 사진 촬영 시점의 촬영 지점 좌표(방문 사실 확인 목적 기록) — 위치를 제3자에게 제공하지 않으며, 자세한 내용은 위치기반서비스 이용약관을 따릅니다</li>
-  </ul>
+              <h3>나. 민감정보 (별도 동의)</h3>
+              <ul>
+                <li>건강 상태·증상, 문진 응답, 한약 처방 요청 등 진료 지원 정보</li>
+                <li>건강보험 유형, 장기요양등급(선택 입력)</li>
+              </ul>
+              <p>
+                민감정보는 「개인정보 보호법」 제23조에 따라 별도 동의를 받아 처리하며, 목적 외
+                용도로 이용하지 않습니다.
+              </p>
 
-  <h3>나. 민감정보 (별도 동의)</h3>
-  <ul>
-    <li>건강 상태·증상, 문진 응답, 한약 처방 요청 등 진료 지원 정보</li>
-    <li>건강보험 유형, 장기요양등급(선택 입력)</li>
-  </ul>
-  <p>민감정보는 「개인정보 보호법」 제23조에 따라 별도 동의를 받아 처리하며, 목적 외 용도로 이용하지 않습니다.</p>
+              <h3>다. 선택 항목</h3>
+              <ul>
+                <li>프로필 사진, 마케팅 수신 동의</li>
+              </ul>
 
-  <h3>다. 선택 항목</h3>
-  <ul>
-    <li>프로필 사진, 마케팅 수신 동의</li>
-  </ul>
+              <h3>라. 이용자 기기에 저장되는 정보</h3>
+              <ul>
+                <li>로그인 유지를 위한 세션 정보</li>
+                <li>
+                  '이메일 기억하기'를 선택한 경우: 로그인 이메일(아이디). 비밀번호는 저장하지
+                  않습니다.
+                </li>
+                <li>편의를 위한 화면 설정 값(글자 크기 등)</li>
+              </ul>
+              <p>
+                위 정보는 서버가 아닌 이용자 기기(브라우저 로컬 저장소)에만 보관되며, 로그아웃하거나
+                브라우저 저장소를 삭제하면 제거됩니다.
+              </p>
 
-  <h3>라. 이용자 기기에 저장되는 정보</h3>
-  <ul>
-    <li>로그인 유지를 위한 세션 정보</li>
-    <li>'이메일 기억하기'를 선택한 경우: 로그인 이메일(아이디). 비밀번호는 저장하지 않습니다.</li>
-    <li>편의를 위한 화면 설정 값(글자 크기 등)</li>
-  </ul>
-  <p>위 정보는 서버가 아닌 이용자 기기(브라우저 로컬 저장소)에만 보관되며, 로그아웃하거나 브라우저 저장소를 삭제하면 제거됩니다.</p>
+              <h2 id="article-3">3. 개인정보의 보유 및 이용 기간</h2>
+              <p>
+                이용 목적 달성 후 지체 없이 파기합니다. 다만, 다음의 경우 관련 법령에 따라
+                보관합니다.
+              </p>
+              <ul>
+                <li>계약·거래 관련 기록: 5년 (전자상거래법)</li>
+                <li>불만·분쟁 처리 기록: 3년 (전자상거래법)</li>
+                <li>접속 로그: 3개월 (통신비밀보호법)</li>
+                <li>
+                  개인정보처리시스템 접속기록(관리자 및 취급자의 조회·처리 기록): 2년 (개인정보
+                  보호법 및 시행령)
+                </li>
+                <li>한의사 회원 본인인증 정보(실명·생년월일·휴대폰 번호): 회원 탈퇴 시까지</li>
+                <li>회원 탈퇴 시: 위 법정 보관 항목을 제외한 개인정보는 지체 없이 파기</li>
+              </ul>
+              <p>
+                진단·처방 등 진료기록의 작성 및 보관 책임은 담당 한의사(의료인)에게 있으며,
+                회사(플랫폼)는 예약·방문 지원을 위한 최소한의 정보만 처리합니다.
+              </p>
 
-  <h2>3. 개인정보의 보유 및 이용 기간</h2>
-  <p>이용 목적 달성 후 지체 없이 파기합니다. 다만, 다음의 경우 관련 법령에 따라 보관합니다.</p>
-  <ul>
-    <li>계약·거래 관련 기록: 5년 (전자상거래법)</li>
-    <li>불만·분쟁 처리 기록: 3년 (전자상거래법)</li>
-    <li>접속 로그: 3개월 (통신비밀보호법)</li>
-    <li>개인정보처리시스템 접속기록(관리자 및 취급자의 조회·처리 기록): 2년 (개인정보 보호법 및 시행령)</li>
-    <li>한의사 회원 본인인증 정보(실명·생년월일·휴대폰 번호): 회원 탈퇴 시까지</li>
-    <li>회원 탈퇴 시: 위 법정 보관 항목을 제외한 개인정보는 지체 없이 파기</li>
-  </ul>
-  <p>진단·처방 등 진료기록의 작성 및 보관 책임은 담당 한의사(의료인)에게 있으며, 회사(플랫폼)는 예약·방문 지원을 위한 최소한의 정보만 처리합니다.</p>
+              <h2 id="article-4">4. 개인정보의 제3자 제공</h2>
+              <p>
+                회사는 원칙적으로 이용자의 개인정보를 외부에 제공하지 않습니다. 다만 아래의 경우
+                예외적으로 제공합니다.
+              </p>
+              <ul>
+                <li>
+                  <strong>진료 중개를 위한 한의사에게 제공</strong>: 예약 확정 시 해당 한의사에게
+                  환자의 이름·연락처·방문주소·증상·문진 내용이 제공됩니다. 이는 진료 서비스 제공을
+                  위해 필수적인 항목입니다.
+                </li>
+                <li>이용자가 사전에 동의한 경우</li>
+                <li>법령의 의무 또는 수사기관의 적법한 요구가 있는 경우</li>
+              </ul>
 
-  <h2>4. 개인정보의 제3자 제공</h2>
-  <p>회사는 원칙적으로 이용자의 개인정보를 외부에 제공하지 않습니다. 다만 아래의 경우 예외적으로 제공합니다.</p>
-  <ul>
-    <li><strong>진료 중개를 위한 한의사에게 제공</strong>: 예약 확정 시 해당 한의사에게 환자의 이름·연락처·방문주소·증상·문진 내용이 제공됩니다. 이는 진료 서비스 제공을 위해 필수적인 항목입니다.</li>
-    <li>이용자가 사전에 동의한 경우</li>
-    <li>법령의 의무 또는 수사기관의 적법한 요구가 있는 경우</li>
-  </ul>
+              <h2 id="article-5">5. 개인정보 처리 위탁</h2>
+              <p>회사는 서비스 운영을 위해 아래 업체에 개인정보 처리를 위탁합니다.</p>
+              <div class="box">
+                <div>
+                  <strong>Supabase Inc. (미국 법인)</strong><br />위탁 업무: 회원
+                  계정·데이터베이스·서버 운영<br />데이터 저장 위치: 대한민국 서울 리전 (AWS
+                  ap-northeast-2, 국내 저장)
+                </div>
+                <div>
+                  <strong>Google LLC (미국)</strong><br />위탁 업무: 푸시 알림 발송(Firebase FCM),
+                  Google 계정 로그인 인증
+                </div>
+                <div>
+                  <strong>주식회사 카카오 (대한민국)</strong><br />위탁 업무: 카카오 계정 로그인
+                  인증
+                </div>
+                <div>
+                  <strong>네이버 주식회사 (대한민국)</strong><br />위탁 업무: 네이버 계정 로그인
+                  인증
+                </div>
+                <div>
+                  <strong>Apple Inc. (미국)</strong><br />위탁 업무: Apple 계정 로그인 인증 (iOS)
+                </div>
+                <div>
+                  <strong>네이버클라우드 주식회사 (대한민국)</strong><br />위탁 업무: 지도 서비스,
+                  주소 검색
+                </div>
+                <div>
+                  <strong>주식회사 케이지이니시스 (KG이니시스, 대한민국)</strong><br />위탁 업무:
+                  한의사 회원 본인확인(본인확인기관, 통합인증)
+                </div>
+                <div>
+                  <strong>주식회사 코리아포트원 (포트원, 대한민국)</strong><br />위탁 업무: 본인인증
+                  요청 및 결과 전달(본인인증 연동)
+                </div>
+                <div>
+                  <strong>Vercel Inc. (미국)</strong><br />위탁 업무: 웹 서비스 호스팅·전송
+                  (개인정보 저장 없음, 접속 기록 처리)
+                </div>
+                <div>
+                  <strong>Functional Software, Inc. (Sentry, 미국)</strong><br />위탁 업무: 앱 오류
+                  수집·분석 (개인 식별 정보 전송 차단 설정 적용)
+                </div>
+              </div>
 
-  <h2>5. 개인정보 처리 위탁</h2>
-  <p>회사는 서비스 운영을 위해 아래 업체에 개인정보 처리를 위탁합니다.</p>
-  <div class="box">
-    <div><strong>Supabase Inc. (미국 법인)</strong><br/>위탁 업무: 회원 계정·데이터베이스·서버 운영<br/>데이터 저장 위치: 대한민국 서울 리전 (AWS ap-northeast-2, 국내 저장)</div>
-    <div><strong>Google LLC (미국)</strong><br/>위탁 업무: 푸시 알림 발송(Firebase FCM), Google 계정 로그인 인증</div>
-    <div><strong>주식회사 카카오 (대한민국)</strong><br/>위탁 업무: 카카오 계정 로그인 인증</div>
-    <div><strong>네이버 주식회사 (대한민국)</strong><br/>위탁 업무: 네이버 계정 로그인 인증</div>
-    <div><strong>Apple Inc. (미국)</strong><br/>위탁 업무: Apple 계정 로그인 인증 (iOS)</div>
-    <div><strong>네이버클라우드 주식회사 (대한민국)</strong><br/>위탁 업무: 지도 서비스, 주소 검색</div>
-    <div><strong>주식회사 케이지이니시스 (KG이니시스, 대한민국)</strong><br/>위탁 업무: 한의사 회원 본인확인(본인확인기관, 통합인증)</div>
-    <div><strong>주식회사 코리아포트원 (포트원, 대한민국)</strong><br/>위탁 업무: 본인인증 요청 및 결과 전달(본인인증 연동)</div>
-    <div><strong>Vercel Inc. (미국)</strong><br/>위탁 업무: 웹 서비스 호스팅·전송 (개인정보 저장 없음, 접속 기록 처리)</div>
-    <div><strong>Functional Software, Inc. (Sentry, 미국)</strong><br/>위탁 업무: 앱 오류 수집·분석 (개인 식별 정보 전송 차단 설정 적용)</div>
-  </div>
+              <h2 id="article-6">6. 개인정보의 국외 이전</h2>
+              <p>
+                위 5조의 Supabase 데이터베이스는 대한민국 서울 리전에 저장되어 국외 이전에 해당하지
+                않습니다. 다만 다음 처리 과정에서 일부 정보가 국외(미국) 서버로 전송·처리됩니다: ①
+                푸시 알림 발송 시 기기 푸시 토큰(Google LLC), ② Google·Apple 계정 로그인 시 계정
+                인증 정보(Google LLC·Apple Inc.), ③ 앱 오류 발생 시 기기·앱 상태 정보(Sentry —
+                이름·연락처 등 개인 식별 정보는 전송하지 않도록 설정). 이전 항목·목적·보유 기간은
+                상기 기재와 동일하며, 이용자는 본 국외이전에 동의하지 않을 경우 해당 로그인 방식
+                이용 또는 알림 수신이 제한될 수 있습니다.
+              </p>
 
-  <h2>6. 개인정보의 국외 이전</h2>
-  <p>위 5조의 Supabase 데이터베이스는 대한민국 서울 리전에 저장되어 국외 이전에 해당하지 않습니다. 다만 다음 처리 과정에서 일부 정보가 국외(미국) 서버로 전송·처리됩니다: ① 푸시 알림 발송 시 기기 푸시 토큰(Google LLC), ② Google·Apple 계정 로그인 시 계정 인증 정보(Google LLC·Apple Inc.), ③ 앱 오류 발생 시 기기·앱 상태 정보(Sentry — 이름·연락처 등 개인 식별 정보는 전송하지 않도록 설정). 이전 항목·목적·보유 기간은 상기 기재와 동일하며, 이용자는 본 국외이전에 동의하지 않을 경우 해당 로그인 방식 이용 또는 알림 수신이 제한될 수 있습니다.</p>
+              <h2 id="article-7">7. 이용자의 권리와 행사 방법</h2>
+              <p>이용자는 언제든지 다음의 권리를 행사할 수 있습니다.</p>
+              <ul>
+                <li>개인정보 열람 요구</li>
+                <li>오류 정정·삭제 요구</li>
+                <li>처리 정지 요구</li>
+                <li>동의 철회 및 회원 탈퇴</li>
+              </ul>
+              <p>
+                권리 행사는 앱 내 "프로필 &gt; 설정" 또는 아래 연락처로 요청해 주세요. 지체
+                없이(최대 10일 이내) 처리합니다.
+              </p>
 
-  <h2>7. 이용자의 권리와 행사 방법</h2>
-  <p>이용자는 언제든지 다음의 권리를 행사할 수 있습니다.</p>
-  <ul>
-    <li>개인정보 열람 요구</li>
-    <li>오류 정정·삭제 요구</li>
-    <li>처리 정지 요구</li>
-    <li>동의 철회 및 회원 탈퇴</li>
-  </ul>
-  <p>권리 행사는 앱 내 "프로필 &gt; 설정" 또는 아래 연락처로 요청해 주세요. 지체 없이(최대 10일 이내) 처리합니다.</p>
+              <h2 id="article-8">8. 개인정보 파기 절차 및 방법</h2>
+              <ul>
+                <li>전자 파일: 복구 불가능한 방식으로 영구 삭제</li>
+                <li>종이 문서: 분쇄기로 파쇄 또는 소각</li>
+                <li>파기 시점: 목적 달성 후 즉시 (법정 보관 의무 항목은 해당 기간 만료 후 즉시)</li>
+              </ul>
 
-  <h2>8. 개인정보 파기 절차 및 방법</h2>
-  <ul>
-    <li>전자 파일: 복구 불가능한 방식으로 영구 삭제</li>
-    <li>종이 문서: 분쇄기로 파쇄 또는 소각</li>
-    <li>파기 시점: 목적 달성 후 즉시 (법정 보관 의무 항목은 해당 기간 만료 후 즉시)</li>
-  </ul>
+              <h2 id="article-9">9. 개인정보 보호를 위한 안전성 확보 조치</h2>
+              <ul>
+                <li>개인정보 취급 직원 최소화 및 정기 교육</li>
+                <li>전송 구간 TLS(HTTPS) 암호화</li>
+                <li>저장 시 비밀번호 등 중요 정보 암호화</li>
+                <li>접근 권한 관리, 개인정보처리시스템 접속기록 2년 보관</li>
+                <li>RLS(Row Level Security) 기반 데이터 접근 제어</li>
+              </ul>
 
-  <h2>9. 개인정보 보호를 위한 안전성 확보 조치</h2>
-  <ul>
-    <li>개인정보 취급 직원 최소화 및 정기 교육</li>
-    <li>전송 구간 TLS(HTTPS) 암호화</li>
-    <li>저장 시 비밀번호 등 중요 정보 암호화</li>
-    <li>접근 권한 관리, 개인정보처리시스템 접속기록 2년 보관</li>
-    <li>RLS(Row Level Security) 기반 데이터 접근 제어</li>
-  </ul>
+              <h2 id="article-10">10. 만 14세 미만 아동의 개인정보</h2>
+              <p>
+                회사는 만 14세 미만 아동의 회원가입을 원칙적으로 받지 않습니다. 보호자가 진료
+                대상자로 아동을 등록할 경우, 보호자의 동의 하에 아동의 성명·생년월일·성별 등
+                최소한의 정보만 수집합니다.
+              </p>
 
-  <h2>10. 만 14세 미만 아동의 개인정보</h2>
-  <p>회사는 만 14세 미만 아동의 회원가입을 원칙적으로 받지 않습니다. 보호자가 진료 대상자로 아동을 등록할 경우, 보호자의 동의 하에 아동의 성명·생년월일·성별 등 최소한의 정보만 수집합니다.</p>
+              <h2 id="article-11">11. 개인정보 보호책임자</h2>
+              <p>
+                - 성명: 한재현 (대표)<br />- 직책: 개인정보 보호책임자<br />- 연락처:
+                hanibee7777@gmail.com<br />- 전화: <a href="tel:0234678021">02-3467-8021</a>
+              </p>
+              <p>
+                개인정보 관련 문의·불만·피해구제 신청은 위 연락처로 해주시기 바랍니다. 추가적인
+                도움이 필요하신 경우 아래 기관에 문의하실 수 있습니다.
+              </p>
+              <ul>
+                <li>개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118)</li>
+                <li>개인정보분쟁조정위원회 (kopico.go.kr / 1833-6972)</li>
+                <li>대검찰청 사이버수사과 (spo.go.kr / 국번없이 1301)</li>
+                <li>경찰청 사이버수사국 (ecrm.cyber.go.kr / 국번없이 182)</li>
+              </ul>
 
-  <h2>11. 개인정보 보호책임자</h2>
-  <p>- 성명: 한재현 (대표)<br/>- 직책: 개인정보 보호책임자<br/>- 연락처: hanibee7777@gmail.com<br/>- 전화: <a href="tel:0234678021">02-3467-8021</a></p>
-  <p>개인정보 관련 문의·불만·피해구제 신청은 위 연락처로 해주시기 바랍니다. 추가적인 도움이 필요하신 경우 아래 기관에 문의하실 수 있습니다.</p>
-  <ul>
-    <li>개인정보침해신고센터 (privacy.kisa.or.kr / 국번없이 118)</li>
-    <li>개인정보분쟁조정위원회 (kopico.go.kr / 1833-6972)</li>
-    <li>대검찰청 사이버수사과 (spo.go.kr / 국번없이 1301)</li>
-    <li>경찰청 사이버수사국 (ecrm.cyber.go.kr / 국번없이 182)</li>
-  </ul>
+              <h2 id="article-12">12. 처리방침 변경</h2>
+              <p>
+                본 개인정보 처리방침이 변경될 경우 변경 내용을 시행 7일 이전에 공지하며, 중요한
+                변경(이용자 권리의 중대한 변경)의 경우 시행 30일 이전에 공지합니다.
+              </p>
 
-  <h2>12. 처리방침 변경</h2>
-  <p>본 개인정보 처리방침이 변경될 경우 변경 내용을 시행 7일 이전에 공지하며, 중요한 변경(이용자 권리의 중대한 변경)의 경우 시행 30일 이전에 공지합니다.</p>
-
-  <div class="footer">시행일: 2026년 10월 7일 · 하니비 · 고객센터 <a href="tel:0234678021">02-3467-8021</a> · 문의 hanibee7777@gmail.com</div>
-</body>
+              <div class="footer">
+                시행일: 2026년 10월 7일 · 하니비 · 고객센터
+                <a href="tel:0234678021">02-3467-8021</a> · 문의 hanibee7777@gmail.com
+              </div>
+              <a href="/terms.html" class="hb-inline"
+                >이용약관 보기<svg class="hb-ic" width="15" height="15" aria-hidden="true">
+                  <use href="/images/icons.svg#chevron" /></svg
+              ></a>
+            </article>
+          </div>
+        </div>
+      </main>
+      <!-- shared-footer -->
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="hb-wrap">
+          <div>
+            <h2 id="download-title">우리 동네 진료와 돌봄을<br />하니비에서 찾아보세요</h2>
+            <div class="hb-download-buttons">
+              <a href="https://hanibee.vercel.app/home" class="hb-action"
+                >웹에서 바로 시작<svg class="hb-ic" width="18" height="18" aria-hidden="true">
+                  <use href="/images/icons.svg#arrow" /></svg
+              ></a>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.hanibee.app"
+                class="hb-action hb-light"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="hb-ic" width="18" height="18" aria-hidden="true">
+                  <use href="/images/icons.svg#download" /></svg
+                >Google Play에서 다운로드</a
+              >
+            </div>
+            <p>Android 앱을 이용할 수 있어요. iOS 앱은 준비 중입니다.</p>
+          </div>
+          <img src="/images/bee-care.webp" width="260" height="260" loading="lazy" alt="" />
+        </div>
+      </section>
+      <footer class="hb-footer">
+        <div class="hb-wrap">
+          <div class="hb-footer-top">
+            <a class="hb-brand" href="/"
+              ><img width="36" height="36" alt="" src="/images/mark.svg" /><span
+                >하니비<small>우리 동네 의료·돌봄 플랫폼</small></span
+              ></a
+            >
+            <nav aria-label="하단 메뉴">
+              <a href="/#find">서비스 소개</a><a href="/notice.html">공지사항</a
+              ><a href="/support.html">고객센터</a><a href="/faq.html">자주 묻는 질문</a>
+              <a href="/privacy.html"><strong>개인정보 처리방침</strong></a>
+              <a href="/terms.html">이용약관</a>
+            </nav>
+            <a aria-label="맨 위로" href="#top" class="hb-up"
+              ><svg class="hb-ic" width="18" height="18" aria-hidden="true">
+                <use href="/images/icons.svg#up" /></svg
+            ></a>
+          </div>
+          <div class="hb-footer-info">
+            <div>
+              <p>
+                <span>상호 하니비(HaniBee)</span><span>대표 한재현</span
+                ><span>사업자등록번호 203-31-18613</span>
+              </p>
+              <p>경기도 남양주시 별내중앙로 26, 10층 1002-165호 (별내동, 진영엔타워)</p>
+              <p>
+                <span>개인정보 보호책임자 한재현</span
+                ><a href="mailto:hanibee7777@gmail.com">hanibee7777@gmail.com</a>
+              </p>
+            </div>
+            <div class="hb-helpline">
+              <a href="tel:0234678021"
+                ><svg class="hb-ic" width="19" height="19" aria-hidden="true">
+                  <use href="/images/icons.svg#phone" />
+                </svg>
+                02-3467-8021</a
+              >
+              <p>월~토 10:00–20:00 · 일요일·공휴일 휴무</p>
+            </div>
+          </div>
+          <small>© 2026 하니비(HaniBee). All rights reserved.</small>
+        </div>
+      </footer>
+      <script src="/regional.js" defer></script>
+      <!-- /shared-footer -->
+    </div>
+  </body>
 </html>

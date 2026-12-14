@@ -6,7 +6,7 @@
   var OPTS = [
     { v: 1, label: "보통" },
     { v: 1.15, label: "크게" },
-    { v: 1.3, label: "아주 크게" }
+    { v: 1.3, label: "아주 크게" },
   ];
 
   function getScale() {
@@ -45,6 +45,8 @@
   function build() {
     var panel = document.createElement("div");
     panel.className = "a11y-font";
+    panel.setAttribute("role", "group");
+    panel.setAttribute("aria-label", "글자 크기");
 
     var label = document.createElement("span");
     label.className = "a11y-font-label";
@@ -57,7 +59,7 @@
       btn.className = "a11y-font-btn";
       btn.dataset.v = o.v;
       btn.setAttribute("aria-label", "글자 크기 " + o.label);
-      btn.style.fontSize = Math.round(13 * o.v) + "px";
+      btn.title = o.label;
       btn.textContent = "가";
       btn.addEventListener("click", function () {
         setScale(o.v);
@@ -66,7 +68,8 @@
       buttons.push(btn);
     });
 
-    document.body.appendChild(panel);
+    var parent = document.querySelector(".hb-helpers");
+    if (parent) parent.prepend(panel);
     updateActive();
   }
 
