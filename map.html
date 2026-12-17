@@ -35,10 +35,9 @@
         border: 6px solid transparent; border-top: 8px solid #203854; border-bottom: 0;
       }
       .hb-pin small { font-size: 11px; line-height: 14px; font-weight: 600; color: #fbeab3; }
-      .hb-pin b { max-width: 190px; overflow: hidden; text-overflow: ellipsis; font-size: 17px; line-height: 22px; font-weight: 800; }
+      .hb-pin b { max-width: 190px; overflow: hidden; text-overflow: ellipsis; font-size: 15px; line-height: 21px; font-weight: 750; }
       .hb-pin.is-active { background: #f4d680; color: #111f30; padding-inline: 11px; }
       .hb-pin.is-active small { color: inherit; }
-      .hb-pin.is-active b { font-size: 15px; }
       .hb-pin.is-active::after { border-top-color: #f4d680; }
       @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
       @keyframes pulse { 0%{opacity:1} 50%{opacity:.5} 100%{opacity:1} }
@@ -84,12 +83,12 @@
             anchor: new naver.maps.Point(20, 46),
           };
         }
-        // 이름 첫 글자와 특징을 담은 핀(새 앱). pin 값이 없는 이전 앱은 markerIcon 을 그대로 쓴다.
+        // 짧은 기관 이름과 특징을 담은 핀(새 앱). pin 값이 없는 이전 앱은 markerIcon 을 그대로 쓴다.
         function pinIcon(d) {
           return {
             content:
               '<div class="hb-pin' + (d.active ? " is-active" : "") + '"><small>' + esc(d.pin.tag) +
-              "</small><b>" + esc(d.active ? d.title : d.pin.letter) + "</b></div>",
+              "</small><b>" + esc(d.active ? d.title : d.pin.name) + "</b></div>",
             anchor: new naver.maps.Point(0, 0),
           };
         }
