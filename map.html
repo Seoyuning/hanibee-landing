@@ -23,6 +23,23 @@
       }
       .iw h4 { margin: 0 0 2px; font-size: 13px; font-weight: 700; color: #1f2937; }
       .iw p { margin: 0; font-size: 12px; color: #6b7280; }
+      .hb-pin {
+        position: absolute; display: grid; justify-items: center; align-content: center; box-sizing: border-box;
+        width: max-content; min-width: 50px; height: 46px; padding: 2px 6px 3px;
+        transform: translate(-50%, calc(-100% - 8px)); border: 2px solid #fff; border-radius: 14px;
+        background: #203854; color: #fff; box-shadow: 0 3px 8px rgba(23,40,62,.28); white-space: nowrap;
+        font-family: -apple-system, "Pretendard", sans-serif;
+      }
+      .hb-pin::after {
+        position: absolute; content: ""; bottom: -9px; left: calc(50% - 6px);
+        border: 6px solid transparent; border-top: 8px solid #203854; border-bottom: 0;
+      }
+      .hb-pin small { font-size: 11px; line-height: 14px; font-weight: 600; color: #fbeab3; }
+      .hb-pin b { max-width: 190px; overflow: hidden; text-overflow: ellipsis; font-size: 17px; line-height: 22px; font-weight: 800; }
+      .hb-pin.is-active { background: #f4d680; color: #111f30; padding-inline: 11px; }
+      .hb-pin.is-active small { color: inherit; }
+      .hb-pin.is-active b { font-size: 15px; }
+      .hb-pin.is-active::after { border-top-color: #f4d680; }
       @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
       @keyframes pulse { 0%{opacity:1} 50%{opacity:.5} 100%{opacity:1} }
     </style>
@@ -67,6 +84,15 @@
             anchor: new naver.maps.Point(20, 46),
           };
         }
+        // 이름 첫 글자와 특징을 담은 핀(새 앱). pin 값이 없는 이전 앱은 markerIcon 을 그대로 쓴다.
+        function pinIcon(d) {
+          return {
+            content:
+              '<div class="hb-pin' + (d.active ? " is-active" : "") + '"><small>' + esc(d.pin.tag) +
+              "</small><b>" + esc(d.active ? d.title : d.pin.letter) + "</b></div>",
+            anchor: new naver.maps.Point(0, 0),
+          };
+        }
         function selectedIcon() {
           return {
             content:
@@ -97,7 +123,8 @@
               position: new naver.maps.LatLng(d.lat, d.lng),
               map: map,
               title: d.title || "",
-              icon: markerIcon(d.emoji),
+              zIndex: d.active ? 100 : undefined,
+              icon: d.pin ? pinIcon(d) : markerIcon(d.emoji),
             });
             var info = null;
             if (d.info) {
@@ -253,7 +280,8 @@
           if (cfg.selectedPosition) setSelected(cfg.selectedPosition);
           if (cfg.currentLocation) setCurrentLocation(cfg.currentLocation);
 
-          send({ source: "hanibee-map", type: "ready" });
+          // morph: 부드러운 이동·확대 명령을 지원한다는 표시. 이전 앱은 무시한다.
+          send({ source: "hanibee-map", type: "ready", morph: true });
           setTimeout(emitBounds, 300);
 
           // 초기화 전에 쌓인 명령 처리
@@ -271,6 +299,13 @@
               if (map && data.center) { userMoving = false; map.setCenter(new naver.maps.LatLng(data.center.lat, data.center.lng)); }
               return;
             case "setZoom": if (map && typeof data.zoom === "number") { userMoving = false; map.setZoom(data.zoom); } return;
+            case "morph":
+              if (map && data.center && typeof data.zoom === "number") {
+                userMoving = false;
+                map.morph(new naver.maps.LatLng(data.center.lat, data.center.lng), data.zoom,
+                  { duration: data.duration || 550, easing: "easeOutCubic" });
+              }
+              return;
             case "setSelected": if (map) setSelected(data.selectedPosition); return;
             case "setPath": if (map) setPath(data.path, data.fit); return;
             case "setCurrentLocation": if (map) setCurrentLocation(data.location); return;
