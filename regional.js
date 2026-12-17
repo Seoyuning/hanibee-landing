@@ -4,7 +4,7 @@
     for (const el of document.querySelectorAll("a[href], form[action]")) {
       const field = el.tagName === "A" ? "href" : "action";
       const url = new URL(el[field]);
-      if (url.origin === "https://hanibee.vercel.app")
+      if (url.origin === "https://hanibee.app")
         el[field] = `http://${location.hostname}:5186` + url.pathname + url.search + url.hash;
     }
   }

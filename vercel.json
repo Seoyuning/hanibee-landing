@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "hanibee-landing.vercel.app" }],
+      "destination": "https://hanibee.co.kr/$1",
+      "permanent": true
+    }
+  ]
+}
