@@ -291,115 +291,87 @@
           </section>
         </div>
         <section class="hb-tour" id="how" aria-labelledby="tour-title">
-          <div class="hb-wrap">
-            <div class="hb-tour-copy">
-              <h2 id="tour-title">하니비, 이렇게 이용하세요</h2>
-              <div class="hb-tour-steps" role="group" aria-label="이용 단계 선택">
-                <button
-                  type="button"
-                  aria-pressed="true"
-                  data-step="home"
-                  aria-controls="app-preview"
-                >
-                  <span>1</span>지역과 기관 찾기<svg
-                    class="hb-ic"
-                    width="15"
-                    height="15"
-                    aria-hidden="true"
-                  >
-                    <use href="/images/icons.svg#chevron" />
-                  </svg></button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  data-step="centers"
-                  aria-controls="app-preview"
-                >
-                  <span>2</span>기관 정보 비교하기<svg
-                    class="hb-ic"
-                    width="15"
-                    height="15"
-                    aria-hidden="true"
-                  >
-                    <use href="/images/icons.svg#chevron" />
-                  </svg></button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  data-step="booking"
-                  aria-controls="app-preview"
-                >
-                  <span>3</span>예약과 상담 확인하기<svg
-                    class="hb-ic"
-                    width="15"
-                    height="15"
-                    aria-hidden="true"
-                  >
-                    <use href="/images/icons.svg#chevron" />
-                  </svg>
-                </button>
-              </div>
-              <div aria-live="polite">
-                <div class="hb-step-info" data-info="home">
-                  <p>
-                    원하는 시·도와 시·군·구를 고르세요. 기관 이름을 모르더라도 필요한 서비스부터
-                    찾아볼 수 있어요.
-                  </p>
-                  <a href="https://hanibee.app/home" class="hb-action"
-                    >내 지역에서 찾기<svg class="hb-ic" width="18" height="18" aria-hidden="true">
-                      <use href="/images/icons.svg#arrow" /></svg
-                  ></a>
+          <h2 id="tour-title" class="reveal-up">하니비, 이렇게 이용하세요</h2>
+          <div class="hb-tour-row">
+            <div class="hb-wrap">
+              <figure class="hb-tour-visual reveal-left">
+                <div class="hb-phone">
+                  <img
+                    src="/images/app-home.webp"
+                    width="780"
+                    height="1600"
+                    alt="지역 선택과 내 예약·상담이 나란히 있는 하니비 홈"
+                    loading="lazy"
+                  />
                 </div>
-                <div class="hb-step-info" data-info="centers" hidden>
-                  <p>
-                    서비스 종류와 주소, 전문 인력을 비교하세요. 기관별 상세 화면에서 이용할 수 있는
-                    상담 방법을 확인할 수 있어요.
-                  </p>
-                  <a href="https://hanibee.app/local/visit" class="hb-action"
-                    >방문요양센터 보기<svg class="hb-ic" width="18" height="18" aria-hidden="true">
-                      <use href="/images/icons.svg#arrow" /></svg
-                  ></a>
-                </div>
-                <div class="hb-step-info" data-info="booking" hidden>
-                  <p>
-                    가입 한의원에 요청한 진료는 내 예약 관리에서 확인하세요. 돌봄 서비스는 기관과
-                    상담해 이용 일정을 정해요.
-                  </p>
-                  <a href="https://hanibee.app/calendar" class="hb-action"
-                    >내 예약 관리 열기<svg class="hb-ic" width="18" height="18" aria-hidden="true">
-                      <use href="/images/icons.svg#arrow" /></svg
-                  ></a>
-                </div>
+              </figure>
+              <div class="hb-tour-copy reveal-right">
+                <span class="hb-tour-number" aria-hidden="true">1</span>
+                <h3>지역과 기관 찾기</h3>
+                <p>
+                  원하는 시·도와 시·군·구를 고르세요. 기관 이름을 모르더라도 필요한 서비스부터
+                  찾아볼 수 있어요.
+                </p>
+                <a href="https://hanibee.app/home" class="hb-action"
+                  >내 지역에서 찾기<svg class="hb-ic" width="18" height="18" aria-hidden="true">
+                    <use href="/images/icons.svg#arrow" /></svg
+                ></a>
               </div>
             </div>
-            <figure id="app-preview">
-              <div class="hb-phone">
-                <img
-                  data-phone="home"
-                  src="/images/app-home.webp"
-                  width="780"
-                  height="1600"
-                  alt="지역 선택과 내 예약·상담이 나란히 있는 하니비 홈"
-                  loading="lazy"
-                /><img
-                  data-phone="centers"
-                  src="/images/app-centers.webp"
-                  width="780"
-                  height="1600"
-                  alt="서울 중랑구 방문요양센터의 주소와 인력이 표시된 목록"
-                  loading="lazy"
-                  hidden
-                /><img
-                  data-phone="booking"
-                  src="/images/app-booking.webp"
-                  width="780"
-                  height="1600"
-                  alt="로그인 안내와 새 진료 예약 메뉴가 표시된 내 예약 관리"
-                  loading="lazy"
-                  hidden
-                />
+          </div>
+          <div class="hb-tour-row">
+            <div class="hb-wrap">
+              <figure class="hb-tour-visual reveal-right">
+                <div class="hb-phone">
+                  <img
+                    src="/images/app-centers.webp"
+                    width="780"
+                    height="1600"
+                    alt="서울 중랑구 방문요양센터의 주소와 인력이 표시된 목록"
+                    loading="lazy"
+                  />
+                </div>
+              </figure>
+              <div class="hb-tour-copy reveal-left">
+                <span class="hb-tour-number" aria-hidden="true">2</span>
+                <h3>기관 정보 비교하기</h3>
+                <p>
+                  서비스 종류와 주소, 전문 인력을 비교하세요. 기관별 상세 화면에서 이용할 수 있는
+                  상담 방법을 확인할 수 있어요.
+                </p>
+                <a href="https://hanibee.app/local/visit" class="hb-action"
+                  >방문요양센터 보기<svg class="hb-ic" width="18" height="18" aria-hidden="true">
+                    <use href="/images/icons.svg#arrow" /></svg
+                ></a>
               </div>
-            </figure>
+            </div>
+          </div>
+          <div class="hb-tour-row">
+            <div class="hb-wrap">
+              <figure class="hb-tour-visual reveal-left">
+                <div class="hb-phone">
+                  <img
+                    src="/images/app-booking.webp"
+                    width="780"
+                    height="1600"
+                    alt="로그인 안내와 새 진료 예약 메뉴가 표시된 내 예약 관리"
+                    loading="lazy"
+                  />
+                </div>
+              </figure>
+              <div class="hb-tour-copy reveal-right">
+                <span class="hb-tour-number" aria-hidden="true">3</span>
+                <h3>예약과 상담 확인하기</h3>
+                <p>
+                  가입 한의원에 요청한 진료는 내 예약 관리에서 확인하세요. 돌봄 서비스는 기관과
+                  상담해 이용 일정을 정해요.
+                </p>
+                <a href="https://hanibee.app/calendar" class="hb-action"
+                  >내 예약 관리 열기<svg class="hb-ic" width="18" height="18" aria-hidden="true">
+                    <use href="/images/icons.svg#arrow" /></svg
+                ></a>
+              </div>
+            </div>
           </div>
         </section>
         <div class="hb-connect hb-wrap">
@@ -542,6 +514,7 @@
       </footer>
       <script src="/regional.js" defer></script>
       <!-- /shared-footer -->
+      <script src="/reveal.js" defer></script>
     </div>
   </body>
 </html>

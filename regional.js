@@ -43,16 +43,6 @@
     });
   }
 
-  const steps = document.querySelectorAll("[data-step]");
-  for (const step of steps) {
-    step.addEventListener("click", () => {
-      const key = step.dataset.step;
-      steps.forEach((button) => button.setAttribute("aria-pressed", String(button === step)));
-      for (const item of document.querySelectorAll("[data-info],[data-phone]"))
-        item.hidden = (item.dataset.info || item.dataset.phone) !== key;
-    });
-  }
-
   const filters = document.querySelector(".hb-faq-tools");
   const input = filters?.querySelector("input");
   const empty = document.querySelector(".hb-no-matches");
