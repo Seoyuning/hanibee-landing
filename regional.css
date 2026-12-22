@@ -626,7 +626,8 @@
     grid-template: 1fr auto / minmax(0, 1fr);
     align-items: start;
     row-gap: 11px;
-    padding: 14px 4% 12px;
+    /* 아래 여백은 넘김 단추 자리다. 단추가 사진 속 손을 가리지 않게 한다. */
+    padding: 14px 4% 33px;
     border-radius: 13px;
   }
   .hb-slides {

@@ -11,13 +11,12 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let current = 0;
   let playing = !still.matches;
-  let hovered = false;
   let focused = false;
   let timer;
 
   function schedule() {
     clearTimeout(timer);
-    if (playing && !hovered && !focused && !document.hidden)
+    if (playing && !focused && !document.hidden)
       timer = setTimeout(() => move(1), 5000);
   }
   function show(next, direction) {
@@ -53,18 +52,14 @@
   controls.querySelector(".hb-next").addEventListener("click", () => move(1));
   dots.forEach((dot, i) => dot.addEventListener("click", () => show(i, Math.sign(i - current))));
   play.addEventListener("click", () => {
-    // 마우스가 단추 위에 있어도 '재생'을 누르면 바로 다시 돈다.
-    hovered = focused = false;
+    focused = false;
     setPlaying(!playing);
   });
 
-  banner.addEventListener("pointerenter", (e) => {
-    hovered = e.pointerType === "mouse";
-    schedule();
-  });
-  banner.addEventListener("pointerleave", () => {
-    hovered = false;
-    schedule();
+  // 배너 위에서 마우스를 움직이는 동안은 멈추고, 가만히 두면 다시 넘어간다.
+  // 배너가 화면을 거의 채워서, 올려 둔 것만으로 멈추면 늘 멈춘 것처럼 보인다.
+  banner.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "mouse") schedule();
   });
   // 키보드로 안쪽 단추를 고르는 동안에도 멈춘다.
   banner.addEventListener("focusin", (e) => {
