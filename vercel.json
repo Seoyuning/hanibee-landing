@@ -8,12 +8,12 @@
     },
     {
       "source": "/:list(home-visit-km|home-care|day-care|nursing-home|home-nursing)/:area*{/}?",
-      "destination": "https://hanibee.app/:list/:area*",
+      "destination": "https://hanibee.app/api/page?path=/:list/:area*",
       "permanent": false
     },
     {
       "source": "/institutions/:id{/}?",
-      "destination": "https://hanibee.app/institutions/:id",
+      "destination": "https://hanibee.app/api/page?path=/institutions/:id",
       "permanent": false
     }
   ]
