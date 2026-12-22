@@ -5,6 +5,16 @@
       "has": [{ "type": "host", "value": "hanibee-landing.vercel.app" }],
       "destination": "https://hanibee.co.kr/$1",
       "permanent": true
+    },
+    {
+      "source": "/:list(home-visit-km|home-care|day-care|nursing-home|home-nursing)/:area*{/}?",
+      "destination": "https://hanibee.app/api/page?path=/:list/:area*",
+      "permanent": false
+    },
+    {
+      "source": "/institutions/:id{/}?",
+      "destination": "https://hanibee.app/api/page?path=/institutions/:id",
+      "permanent": false
     }
   ]
 }
