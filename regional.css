@@ -435,6 +435,11 @@
   font-size: clamp(13px, 1.33cqw, 16px);
   margin-right: auto;
 }
+.hb-enroll small {
+  margin-top: 2px;
+  font-size: clamp(12px, 1.07cqw, 13px);
+  font-weight: 400;
+}
 .hb-enroll span,
 .hb-enroll strong {
   display: inline-flex;
