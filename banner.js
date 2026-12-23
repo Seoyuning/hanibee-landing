@@ -1,4 +1,5 @@
-// 첫 화면 배너: 5초마다 옆으로 넘어가며 끝없이 돈다. 스크립트가 없으면 첫 장만 보인다.
+// 첫 화면 배너: 5초마다 옆으로 넘어가며 끝없이 돈다. 마우스를 올리면 멈추고, 벗어나면 다시 5초를 센다.
+// 스크립트가 없으면 첫 장만 보인다.
 (() => {
   const banner = document.querySelector(".hb-banner");
   if (!banner) return;
@@ -11,21 +12,16 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let current = 0;
   let playing = true;
-  let moved = -Infinity;
-  let due;
+  let hovering = false;
   let timer;
 
   function schedule() {
     clearTimeout(timer);
-    due = performance.now() + 5000;
-    if (playing && !document.hidden) timer = setTimeout(turn, 5000);
+    if (playing && !hovering && !document.hidden) timer = setTimeout(turn, 5000);
   }
-  // 누르려는 순간에 넘어가면 다른 장이 눌린다. 마우스를 옮기는 중이면 길어도 3초만 더 기다리고,
-  // 키보드로 배너 속 링크를 고른 동안은 계속 기다린다.
+  // 키보드로 배너 속 링크를 고른 동안은 기다린다.
   function turn() {
-    const now = performance.now();
-    const aiming = now - moved < 800 && now - due < 3000;
-    if (aiming || slides[current].querySelector(":focus-visible")) timer = setTimeout(turn, 300);
+    if (slides[current].querySelector(":focus-visible")) timer = setTimeout(turn, 300);
     else move(1);
   }
   function show(next, direction) {
@@ -63,11 +59,25 @@
   dots.forEach((dot, i) => dot.addEventListener("click", () => show(i, Math.sign(i - current))));
   play.addEventListener("click", () => setPlaying(!playing));
 
-  // 여기서 5초를 다시 세면 안 된다. 배너가 화면을 거의 채워서 늘 멈춘 것처럼 보인다.
-  banner.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "mouse") moved = performance.now();
+  // 배너가 화면을 거의 채워서, 사이트를 열 때 마우스가 이미 그 자리에 있는 일이 많다.
+  // 그때도 멈추면 안 넘어가는 배너로 보이므로 실제로 움직인 마우스만 올린 것으로 본다.
+  let spot;
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const last = spot;
+    spot = e.clientX + "," + e.clientY;
+    if (hovering || !last || last === spot || !banner.contains(e.target)) return;
+    hovering = true;
+    schedule();
   });
-  document.addEventListener("visibilitychange", schedule);
+  // 다른 탭이나 뒤로 가기로 돌아오면 마우스가 나간 것을 알 수 없어 처음부터 다시 센다.
+  const leave = () => {
+    hovering = false;
+    schedule();
+  };
+  banner.addEventListener("pointerleave", leave);
+  document.addEventListener("visibilitychange", leave);
+  addEventListener("pageshow", (e) => e.persisted && leave());
 
   // 휴대폰에서는 손가락으로 밀어 넘긴다.
   let start;
