@@ -7,17 +7,26 @@
   const controls = banner.querySelector(".hb-banner-controls");
   const dots = [...controls.querySelectorAll(".hb-dot")];
   const play = controls.querySelector(".hb-play");
-  // '동작 줄이기'를 켠 기기에서는 저절로 넘기지 않고, 넘길 때도 움직임 없이 바꾼다.
+  // '동작 줄이기'를 켠 기기에서는 옆으로 밀지 않고 서서히 바꾼다.
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let current = 0;
-  let playing = !still.matches;
-  let focused = false;
+  let playing = true;
+  let moved = -Infinity;
+  let due;
   let timer;
 
   function schedule() {
     clearTimeout(timer);
-    if (playing && !focused && !document.hidden)
-      timer = setTimeout(() => move(1), 5000);
+    due = performance.now() + 5000;
+    if (playing && !document.hidden) timer = setTimeout(turn, 5000);
+  }
+  // 누르려는 순간에 넘어가면 다른 장이 눌린다. 마우스를 옮기는 중이면 길어도 3초만 더 기다리고,
+  // 키보드로 배너 속 링크를 고른 동안은 계속 기다린다.
+  function turn() {
+    const now = performance.now();
+    const aiming = now - moved < 800 && now - due < 3000;
+    if (aiming || slides[current].querySelector(":focus-visible")) timer = setTimeout(turn, 300);
+    else move(1);
   }
   function show(next, direction) {
     if (next !== current) {
@@ -29,12 +38,13 @@
       dots[current].removeAttribute("aria-current");
       dots[next].setAttribute("aria-current", "true");
       current = next;
-      if (!still.matches) {
-        const timing = { duration: 650, easing: "cubic-bezier(0.45, 0, 0.15, 1)" };
-        const side = (n) => ({ transform: `translateX(${n * 100}%)`, visibility: "visible" });
-        from.animate([side(0), side(-direction)], timing);
-        to.animate([side(direction), side(0)], timing);
-      }
+      const timing = { duration: 650, easing: "cubic-bezier(0.45, 0, 0.15, 1)" };
+      const side = (n) => ({
+        visibility: "visible",
+        ...(still.matches ? { opacity: n ? 0 : 1 } : { transform: `translateX(${n * 100}%)` }),
+      });
+      from.animate([side(0), side(-direction)], timing);
+      to.animate([side(direction), side(0)], timing);
     }
     schedule();
   }
@@ -51,24 +61,11 @@
   controls.querySelector(".hb-prev").addEventListener("click", () => move(-1));
   controls.querySelector(".hb-next").addEventListener("click", () => move(1));
   dots.forEach((dot, i) => dot.addEventListener("click", () => show(i, Math.sign(i - current))));
-  play.addEventListener("click", () => {
-    focused = false;
-    setPlaying(!playing);
-  });
+  play.addEventListener("click", () => setPlaying(!playing));
 
-  // 배너 위에서 마우스를 움직이는 동안은 멈추고, 가만히 두면 다시 넘어간다.
-  // 배너가 화면을 거의 채워서, 올려 둔 것만으로 멈추면 늘 멈춘 것처럼 보인다.
+  // 여기서 5초를 다시 세면 안 된다. 배너가 화면을 거의 채워서 늘 멈춘 것처럼 보인다.
   banner.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "mouse") schedule();
-  });
-  // 키보드로 안쪽 단추를 고르는 동안에도 멈춘다.
-  banner.addEventListener("focusin", (e) => {
-    focused = e.target.matches(":focus-visible");
-    schedule();
-  });
-  banner.addEventListener("focusout", () => {
-    focused = false;
-    schedule();
+    if (e.pointerType === "mouse") moved = performance.now();
   });
   document.addEventListener("visibilitychange", schedule);
 
