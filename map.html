@@ -39,6 +39,13 @@
       .hb-pin.is-active { background: #f4d680; color: #111f30; padding-inline: 11px; }
       .hb-pin.is-active small { color: inherit; }
       .hb-pin.is-active::after { border-top-color: #f4d680; }
+      .hb-map-group {
+        position: absolute; display: grid; place-items: center; box-sizing: border-box;
+        min-width: 50px; height: 40px; padding: 0 8px; transform: translate(-50%, -50%);
+        border: 2px solid #fff; border-radius: 24px; background: #f6d77d; color: #17283e;
+        box-shadow: 0 3px 9px rgba(23,40,62,.25); white-space: nowrap;
+        font: 800 14px/1 -apple-system, "Pretendard", sans-serif; font-variant-numeric: tabular-nums;
+      }
       @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
       @keyframes pulse { 0%{opacity:1} 50%{opacity:.5} 100%{opacity:1} }
     </style>
@@ -92,6 +99,13 @@
             anchor: new naver.maps.Point(0, 0),
           };
         }
+        // 여러 기관을 묶은 표시(새 앱). 웹 지도와 같은 모양으로 "1176곳"을 한 줄로 적는다.
+        function groupIcon(d) {
+          return {
+            content: '<div class="hb-map-group">' + d.clusterSize + "곳</div>",
+            anchor: new naver.maps.Point(0, 0),
+          };
+        }
         function selectedIcon() {
           return {
             content:
@@ -123,7 +137,7 @@
               map: map,
               title: d.title || "",
               zIndex: d.active ? 100 : undefined,
-              icon: d.pin ? pinIcon(d) : markerIcon(d.emoji),
+              icon: Number.isSafeInteger(d.clusterSize) ? groupIcon(d) : d.pin ? pinIcon(d) : markerIcon(d.emoji),
             });
             var info = null;
             if (d.info) {
