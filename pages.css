@@ -258,6 +258,11 @@
   display: inline-block;
   margin-right: 14px;
 }
+.hb-helpline {
+  max-width: 440px;
+  font-size: 14px;
+  word-break: keep-all;
+}
 .hb-helpline a {
   gap: 8px;
   font-size: 22px;
