@@ -393,8 +393,83 @@
   border-radius: 12px;
   margin-bottom: 16px;
 }
+.notice-acc .body a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .notice-acc .body p + p {
   margin-top: 1.4em;
+}
+.hb-policy-notice {
+  margin: 0 0 20px;
+  padding: 24px clamp(16px, 4.3cqw, 60px) 29px;
+  border-radius: 12px;
+  background: #fffcf5;
+  color: #344459;
+  font-size: clamp(15px, 1.7cqw, 16px);
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.hb-policy-notice p {
+  margin: 0;
+}
+.hb-policy-notice p + p {
+  margin-top: 12px;
+}
+.hb-policy-notice h3 {
+  margin: 24px 0 10px;
+  font-size: 1.12em;
+  line-height: 1.5;
+  font-weight: 750;
+  color: #16283e;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.hb-policy-notice dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 14px;
+  padding: 12px 0;
+  margin: 0 0 12px;
+  border-block: 1px solid #dee4e9;
+}
+.hb-policy-notice dt,
+.hb-policy-notice strong {
+  font-weight: 700;
+  color: #1a3045;
+}
+.hb-policy-notice dd {
+  margin: 0;
+}
+.hb-policy-notice ul {
+  list-style: disc;
+  padding-left: 1.2em;
+  margin: 0 0 12px;
+}
+.hb-policy-notice li + li {
+  margin-top: 8px;
+}
+.hb-policy-notice a {
+  color: #284e75;
+  font-weight: 600;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+.hb-policy-date {
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 24px 0 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff1cc;
+  color: #503600;
+  font-weight: 700;
+}
+.hb-policy-date time {
+  white-space: nowrap;
 }
 .hb-faq-tools {
   display: flex;
